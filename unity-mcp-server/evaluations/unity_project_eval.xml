@@ -1,0 +1,22 @@
+<evaluation>
+  <qa_pair>
+    <question>In a Unity project with 347 scripts and zero assembly definition files, what optimization recommendation should be provided regarding compilation?</question>
+    <answer>Consider adding assembly definitions for faster compilation</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>If a Unity scene has 873 GameObjects, what performance warning should be raised about the GameObject count?</question>
+    <answer>High GameObject count - consider optimization</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>When an assembly definition file named "My Game Core" is found, what critical error should be reported?</question>
+    <answer>Assembly name contains spaces</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>If assembly A references assembly B, and assembly B references assembly A, what type of dependency issue is this?</question>
+    <answer>Circular dependency</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>In a Unity scene with 12 real-time lights, what lighting optimization warning should be provided?</question>
+    <answer>Many real-time lights - consider baked lighting</answer>
+  </qa_pair>
+</evaluation>

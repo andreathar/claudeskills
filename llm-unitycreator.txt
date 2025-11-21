@@ -1,0 +1,1629 @@
+# Knowledge base references from the user's question
+> User's question: "Your mission is to create a plan in a prompt format for an AI coding agent. Create a structure for a Unity multiplayer WebGL game. Unity is version 6.2, the knowledge garden shows, and we have references to the most important parts of the project. We are using a system called Game Creator 2, and Game Creator has some modules: inventory, stats, dialogue, behavior, perception, and quests. Game Creator was not created in the first place as a multiplayer online game, so to make it online we have to use a Unity package called Unity Net Code for Game Objects.
+
+The main problem is the character is always targeted as a player. If you are not in a multiplayer game, for him, he is a local player for the other one, he is a remote player. So, the targeting is very important, and objects' interactions, hotspots, markers, all tag. The player and they have to change for remote player, local player, nearest player. Local player position, local player rotation - all properties must be changed. And the objects must be ownership transferable because when a user takes something from a chest, an item from an inventory module, the audio player can't see it anymore inside the chest, and we have to create a host that can also be a client. If the first player enters, but the other players are clients, someone always has to be the master, and that must be very elaborated.
+
+The RPC calls are very important because when they play, there's something that all of the players must know or see or listen. They must trigger the RPC. So, we have RPCs for everything that in this side in the multiplayer game, and they must be harmonic and synchronized. Albert database is a super back to me database that has real time and edge functions So we can create AI customized dialogs with the npc s. Some models have more triggers and conditions and constructions and events than others I believe behavior and perception has MOO because the change depending upon the situation or for interaction but the good thing is game creator has the game creator variables assets and those variables can be used in all models but they must be networking as all the components inscriptable objects of the modules the inventory items must be not working His stance must be networking the completion of and those data are hopefully did at the Gang creator better boast and sing it with the Super bays database from time to time as we were working on a web GL game you must use websockets and the graphics and shaders and textures not so big Screw the performance unity has some tricky things as the assemblies the assemblies the main spaces the references must be always respect and structure because lose the control of the references the project rates rates and for the the character the player character and the MPCS must be controlled by anode system some of the players will be playing at mobile devices soon will be playing a test and they must control and the animations must be seen by the others so this this managers the the input manager the player manager the player data manager all this managers must be extremely well integrated. create a olan for the coding agent , considering we use serena mcp server to manage memories structure,supabase mcp server ."
+---
+## [1] Unity Manual: Multiplayer
+# Unity Multiplayer Overview
+
+A multiplayer project in Unity can host many users in the same project, either locally or through a networked server. To build a multiplayer game, use a combination of Unity’s multiplayer packages and services.
+
+Refer to the **Unity multiplayer overview** for more information or explore additional resources on this page.
+
+If you’re just getting started with multiplayer games, the recommended entry point is the **Multiplayer Center** package. This package suggests Unity multiplayer packages based on the needs of your game and provides access to samples and tutorials to help you use them.
+
+---
+
+## Key Unity Multiplayer Packages and Services
+
+| Topic                     | Description                                                                                  |
+|---------------------------|----------------------------------------------------------------------------------------------|
+| **Unity multiplayer overview** | Understand Unity’s multiplayer packages and services.                                      |
+| **Use the Multiplayer Center** | Select the type of multiplayer game you want to make, install the recommended packages, and follow quickstart guidance to set them up in your project. |
+| **Netcode for GameObjects** | Unity’s high-level networking logic for multiplayer games.                                  |
+| **Netcode for Entities**   | Develop a multiplayer project that uses Unity’s Data Oriented Technology Stack (DOTS).      |
+| **Unity Transport**        | The low-level networking library that Netcode for GameObjects and Netcode for Entities use. |
+| **Dedicated server package** | Switch a project, its GameObjects, and its components between the server and client role. This package requires a project that uses the dedicated server platform. |
+| **Multiplayer services**   | Provides an SDK that uses Sessions to define how groups of players interact in your game. Includes namespaces to control: <ul><li>Lobby</li><li>Relay</li><li>Matchmaker</li><li>Multiplay Hosting</li></ul> |
+| **Multiplayer Widgets**    | Use Multiplayer Widgets to test specific stages of the Multiplayer Sessions workflow without writing any code. |
+| **Multiplayer Play Mode**  | Simulate up to four players on a single development device.                                 |
+| **Multiplayer Tools**      | Tools to analyze, debug, and test your multiplayer game.                                   |
+
+---
+
+## Additional Resources
+
+- Dedicated server
+- Multiplayer services sessions for the Unity Engine
+- 👥 Community: Join the conversation on Unity Discussions
+
+---
+
+*Did you find this page useful? Please give it a rating or report a problem on this page.*
+
+---
+
+© 2005-2025 Unity Technologies. All rights reserved.  
+Built from 6000.2.15f1 (c5cd4aadbe6c).  
+Built on: 2025-11-20.
+
+---
+
+*Note: This content is extracted from the Unity Manual: Multiplayer section and is intended to provide an overview of Unity’s multiplayer capabilities and packages.*
+---
+
+## [2] Advanced Documentation
+# Game Creator Advanced Documentation Overview
+
+This documentation provides an extensive reference for the **Game Creator** system, covering a wide range of modules and functionalities essential for game development. It is structured into various categories, each detailing components, scripting actions, events, conditions, and user interface elements.
+
+---
+
+## Core Modules and Features
+
+### Characters
+- Components: Animation, Animator, Gestures, States, Inverse Kinematics (IK), Feet Align, Look at Target, Footstep Sounds, Ragdoll, Skeleton Markers.
+- Interaction: Busy Handles, Scripting Character Custom IK.
+
+### Cameras
+- Controllers: Camera Controller, Camera Shots.
+- Visual Scripting Actions: Change to Shot, Revert to Previous Shot, Set Main Shot Properties.
+- Properties: Change Culling Mask, Field of View, Orthographic Size, Projection, Smooth Time.
+- Effects: Shakes (Burst, Sustain), Stop Camera Shake.
+
+### Animation
+- Actions: Change Animator Float, Integer, Layer, Blend Shape, Play Animation Clip, Set Animation, Set Animator Boolean, Trigger.
+- States: Change Duration, Enter State, Play Gesture, Stop Gestures, Stop State.
+
+### Application
+- Controls: Open Web Page, Quit Application.
+- Cursor: Texture, Visibility, Lock Cursor.
+
+### Audio
+- Mixer Parameters: Audio Mixer Parameter, Audio Source Pitch, Volume.
+- Volume Controls: Ambient, Master, Music, Sound Effects, Speech, UI.
+- Actions: Play, Stop Ambient, Music, Sound Effect, Speech, UI sound.
+- Fade Controls: Fade all Ambient, Fade all Music.
+
+---
+
+## Interaction and Navigation
+
+- Interaction: Interact, Cancel.
+- Navigation: Dash, Jump, Move Direction, Move To, Set Character Driver, Set Character Rotation, Start/Stop Following, Teleport.
+
+---
+
+## Player and Character Controls
+
+- Player Properties: Change Axonometry, Can Collide, Can Jump, Angular Speed, Gravity, Height, Jump Force, Mass, Movement Speed, Radius, Terminal Velocity, Time Mode, Is Controllable.
+- Actions: Kill Character, Mannequin Position/Rotation/Scale, Reset Vertical Velocity, Revive Character.
+- Ragdoll: Recover from Ragdoll, Start Ragdoll.
+
+---
+
+## Visuals and Debugging
+
+- Visuals: Attach/Drop Prop, Put on/Remove Skin Mesh.
+- Debug: Beep, Clear Console, Comment, Frame Step, Log Number/Text, Pause Editor, Toggle Console, Console Commands, Gizmos.
+
+---
+
+## Game Objects and Components
+
+- Game Objects: Change Layer, Name, Tag, Destroy, Instantiate, Set Active, Toggle Active.
+- Components: Add/Remove Component, Enable/Disable Collider, Renderer.
+- Pooling: Pool Destroy, Pool Prewarm.
+
+---
+
+## Input and Lights
+
+- Input: Disable Input, Action, Map; Display Touchstick Left/Right; Enable Input Action/Map.
+- Lights: Change Light Color, Intensity.
+
+---
+
+## Math and Boolean Operations
+
+- Arithmetic: Absolute Number, Add, Clamp, Cosine, Divide, Increment, Modulus, Multiply, Set Number, Sign, Sine, Subtract, Tangent.
+- Boolean: AND, NAND, NOR, OR, Set, Toggle.
+
+---
+
+## Geometry and Physics
+
+- Geometry: Add Directions/Points, Clamp, Cross Product, Distance, Dot Product, Normalize, Project on Plane, Reflect on Plane, Remap Coordinates, Scale Product, Set Direction/Point/Vector X/Y/Z, Subtract Directions/Points, Transform to Local/World Direction/Point, Uniform Scale.
+- Physics 2D/3D: Add Explosion Force, Add Force, Change Mass/Velocity, Gravity Scale, Is Kinematic, Trace Line, Overlap Box/Circle/Sphere, Use Gravity.
+- Physics Checks: Check Box 2D/3D, Capsule, Character 3D Fits, Circle, Sphere, Is Kinematic, Is Sleeping, Raycast 2D/3D.
+
+---
+
+## Renderer and Scenes
+
+- Renderer: Change Material Color, Float, Texture, Change Sprite.
+- Scenes: Load Scene, Unload Scene.
+
+---
+
+## Storage and Testing
+
+- Storage: Delete Game, Load Game, Load Latest Game, Reset Game, Save Game.
+- Testing: Tester.
+
+---
+
+## Time and Transforms
+
+- Time: Time Scale, Wait Frames, Wait Seconds.
+- Transforms: Change Position, Rotation, Scale, Clear Parent, Look At, Set Parent.
+
+---
+
+## User Interface (UI)
+
+- Canvas Group: Alpha, Block Raycasts, Interactable.
+- Controls: Change Dropdown, Font Size, Graphic Color, Height, Image, Input Field, Slider, Text, Toggle, Width.
+- Focus: Focus On Submit, Unfocus.
+
+---
+
+## Variables and Visual Scripting
+
+- Variables: Change ID, Clear List, Collect Characters/Markers, Filter List, Iterator Next/Previous/Random, Loop List, Move List, Remove from List, Reverse List, Shuffle List, Sort List Alphabetically/By Distance, Swap List.
+- Visual Scripting: Activate Hotspots, Broadcast Message, Check Conditions, Emit Signal, Invoke Method, Restart Instructions, Run Actions/Conditions/Triggers, Stop Actions/Conditions/Triggers.
+
+---
+
+## Events and Conditions
+
+- Audio, Cameras, Characters, Combat, Navigation, Ragdoll, Input, Interactive, Lifecycle, Logic, Physics, Storage, UI, Variables, Custom Events.
+- Conditions: Audio Playing States, Camera Shot Active, Character Animation States, Combat States, Interaction Capabilities, Navigation States, Property Comparisons, Visuals, Game Object States, Input States, Math Comparisons, Geometry Comparisons, Physics Checks, Platform Checks, Scene States, Storage States, Text Comparisons, Transform Relations, Variable States, Visual Scripting Conditions.
+
+---
+
+## Inventory and Releases
+
+- Inventory Setup: Items, Properties, Sockets, Equipping, Crafting, Bags, Equipment, Loot Tables, Currencies, Merchants, Tinkering.
+- Inventory Conditions: Can Add, Has Item, Is Overloaded, Is Usable, Cooldowns.
+- Equipment Conditions: Can Equip, Is Equipped, Slot Free.
+- Merchant Conditions: Can Buy, Can Sell.
+- Tinker Conditions: Can Craft, Can Dismantle.
+- UI Conditions: Is Bag UI Open, Is Merchant UI Open, Is Tab UI Active, Is Tinker UI Open.
+- Wealth: Compare Wealth.
+- Events: Inventory On Add/Drop/Instantiate/Remove, Currency On Change, Equipment On Equip/Unequip, Merchant On Buy/Sell, Sockets On Attach/Detach, Tinker On Craft/Dismantle, UI On Open/Close Bag/Merchant/Tinker UI.
+
+---
+
+## Dialogue and Stats
+
+- Dialogue Setup: Dialogues, Nodes, Dynamic Values, Animation Timeline, Tags, Actors, Expressions, Skins.
+- Dialogue Events: On Actor Finish/Start Line, On Finish Any Dialogue, On Finish Dialogue Line, On Start Any Dialogue, On Start Dialogue Line.
+- Dialogue Instructions: Play Dialogue, Stop Dialogue, UI Choice Index, Skip Line.
+- Stats Setup: Classes, Stats, Attributes, Traits, Formulas, Tables, Stat Modifiers, Status Effects.
+- Stats Conditions: Check Formula, Compare Attribute/Stat, Has Stat Modifiers, Has Status Effect, Traits of Class, Traits has Attribute/Stat.
+- Stats Events: On Attribute Change, On Stat Change, On Status Effect Change.
+- Stats Instructions: Add Stat Modifier, Add Status Effect, Change Attribute/Stat, Clear Status Effects, Remove Stat Modifier/Status Effect, Set Attribute/Formula/Stat/Status Effect.
+- UI: Change AttributeUI/StatUI/Status Effects List UI Target.
+
+---
+
+## Quests and Behavior
+
+- Quests Setup: Quests, Tasks, Tracking, Points of Interest, Journal.
+- Quests Conditions: Are Quests Equal, Is Quest Abandoned/Active/Completed/Failed/Inactive, Is Task Abandoned/Active/Completed/Failed/Inactive.
+- Groups: Are all Quests Completed, Is any Quest Completed.
+- Quests Events: On Any Quest Track/Untrack, On Quest Abandon/Activate/Complete/Deactivate/Fail, On Task Abandon/Activate/Complete/Deactivate/Fail/Value Change.
+- Quests Instructions: Quest Activate/Deactivate/Track/Untrack, All Quest Untrack, Set Quest Task Abandon/Complete/Fail/Value.
+- Behavior Setup: State Machines, Behavior Trees, GOAP, Utility AI.
+- Behavior Conditions and Events: Is Processor Running, On Processor Finish/Start, Processor Update, Action Plan Add/Remove Goal.
+
+---
+
+## Perception and Shooter Modules
+
+- Perception Setup: Awareness, Sensors (Sight, Hearing, Smell, Feel), Luminance, Camouflage, Obstruction, Din, Evidence.
+- Perception Conditions: Compare Awareness, In Awareness Stage.
+- Evidence Conditions: Is Evidence Tampered.
+- Perception Events: On Change Awareness Level/Stage, On Relayed Awareness, On Notice Evidence, On Relayed Evidence, On Tamper Evidence.
+- Perception Instructions: Track/Untrack Awareness, Awareness Decrease/Increase, Relay Awareness, Knowledge Evidence Relay/Restore/Tamper.
+- Shooter Setup: Weapons, Fire Modes, Projectiles, Sights, Biomechanics, Ammo, Reloads, Wind.
+- Shooter Visual Scripting Conditions.
+
+---
+
+This documentation serves as a comprehensive guide for developers using the Game Creator system, providing detailed references for scripting, animation, UI, inventory, quests, behavior, perception, and shooter mechanics.
+---
+# Game Creator Advanced Documentation Overview
+
+Game Creator includes a comprehensive collection of tools used throughout its ecosystem. This section provides a brief overview of these tools and links to detailed pages with use cases and examples.
+
+## Advanced Level
+
+This documentation assumes familiarity with Unity and Game Creator. Some sections may also require coding knowledge.
+
+---
+
+## Audio
+
+Game Creator features a 4-channel audio system that simplifies volume control and supports both diegetic and non-diegetic sound effects.
+
+### Audio Signals
+
+Communication between game objects is managed via visual scripting tools such as Triggers and Actions. However, for more tailored event responses not natively supported, the **Raise Signal** instruction broadcasts a message with a specific identifier. Any Trigger listening to that identifier will execute.
+
+To receive a signal, use the **On Receive Signal** instruction and specify the identifier.
+
+**Mark as Favorite:** To avoid misspelling, signal names can be marked as favorites and selected from a dropdown. Clicking the star button again will unfavorite the name.
+
+---
+
+## Data Structures
+
+Advanced Data Structures (ADS) are generic, serializable structures designed to optimize various tasks:
+
+- **Unique ID:** Uniquely identifies an object with a serializable GUID.
+- **Singleton:** Ensures zero or one instance of a class exists globally.
+- **Dictionary:** Serializable dictionary.
+- **Hash Set:** Serializable hash set.
+- **Linked List:** Serializable linked list.
+- **Matrix 2D:** Serializable two-dimensional matrix.
+- **Tree:** Generic acyclic parent-child dependency structure.
+- **Ring Buffer:** Circular list allowing infinite sequential access.
+- **State Machine:** Dynamically manipulates states with independent node logic.
+- **Spatial Hash:** Detects collisions of any radial size in an infinite spatial domain with O(log n) complexity.
+
+---
+
+## Variables API
+
+Local and Global Variables can be modified at runtime via the exposed API:
+
+- **Local Variables:** Accessed via their component.
+- **Global Variables:** Accessed through a singleton manager containing runtime values.
+
+[Learn how to use the Variables API](#)
+
+---
+
+## Properties
+
+Properties allow dynamic value access, typically via dropdown menus. For example, **PropertyGetPosition** retrieves a Vector3 position from various sources such as:
+
+- Constant values
+- Player's position
+- Main camera's position
+- Local Variables
+
+[Learn more about Properties](#)
+
+---
+
+## Saving & Loading
+
+Game Creator provides a fully extensible save/load system to track and restore game progress.
+
+- Implement the `IGameSave` interface.
+- Subscribe/unsubscribe in `OnEnable()` and `OnDisable()` methods.
+- Use the **Remember** component to select specific data to save.
+
+[Saving and Loading](#) | [Saving custom data](#) | [Saving on custom databases](#)
+
+---
+
+## Tweening
+
+Game Creator includes a powerful tweening system for automatic frame interpolation (in-betweening). It allows firing commands that create tweens between start and end values with linear or easing transitions.
+
+[Learn more about Tweening](#)
+
+---
+
+## Examples and Templates
+
+Game Creator and its modules come with reusable examples and templates. Developers can create, install, uninstall, and share examples across projects using the Example Manager window.
+
+[Learn more about Creating custom Examples](#)
+
+---
+
+## Domain Reload
+
+Game Creator supports skipping domain reload to reduce Unity play-mode entry and exit times. Ensure **Enter Play Mode Options** is enabled and **Reload Domain** is disabled.
+
+---
+
+This overview covers the core advanced tools available in Game Creator, facilitating efficient game development workflows.
+---
+
+## [3] Custom Installs - Documentation
+# Custom Installs - Documentation Overview
+
+This documentation provides an extensive reference for the **Custom Installs** feature within the **Game Creator** framework. It covers a wide range of modules, components, scripting actions, events, conditions, and user interface elements designed to facilitate game development.
+
+---
+
+## Main Sections and Features
+
+### Characters
+- Components: Animation, Animator, Gestures, States, Inverse Kinematics (Feet Align, Look at Target), Footstep Sounds, Ragdoll, Skeleton Markers
+- Interaction: Busy Handles, Scripting Character Custom IK
+
+### Cameras
+- Camera Controller, Camera Shots, Visual Scripting Actions related to Cameras
+- Actions include changing shots, reverting shots, setting main shot properties, changing culling mask, field of view, orthographic size, projection, smooth time, and camera shakes (burst and sustain)
+
+### Animation
+- Change Animator parameters (Float, Integer, Layer, Boolean, Trigger)
+- Play Animation Clip, Set Animation, Change Duration
+- First person and third person specific animation controls (bone changes, pitch, sensitivity, smooth time, aiming, alignment)
+
+### Interaction and Navigation
+- Interact, Cancel, Dash, Jump, Move Direction, Move To, Set Character Driver, Set Character Rotation, Start/Stop Following, Teleport
+
+### Player
+- Change Player properties such as input, axonometry, collision, jump, angular speed, gravity, height, jump force, mass, movement speed, radius, terminal velocity, time mode, controllability
+- Kill, Revive, Reset vertical velocity, Ragdoll recovery and start
+
+### Visuals
+- Attach/Drop/Put on/Remove Props and Skin Meshes
+
+### Debugging
+- Beep, Clear Console, Comment, Frame Step, Log Number/Text, Pause Editor, Toggle Console, Console Commands, Gizmos
+
+### Game Objects and Components
+- Change Layer, Name, Tag, Destroy, Instantiate, Set Active/Toggle Active
+- Add/Remove/Enable/Disable Components and Colliders, Renderer
+
+### Pooling
+- Pool Destroy, Pool Prewarm
+
+### Input
+- Disable Input Action/Map, Display Touchstick (Left/Right), Enable Input Action/Map
+
+### Lights
+- Change Light Color, Intensity
+
+### Math and Boolean Operations
+- Arithmetic: Add, Subtract, Multiply, Divide, Clamp, Increment, Modulus, Absolute, Sign, Cosine, Sine, Tangent
+- Boolean: AND, OR, NAND, NOR, Toggle, Set
+
+### Geometry
+- Add Directions/Points, Clamp, Cross Product, Distance, Dot Product, Normalize, Project on Plane, Reflect on Plane, Remap Coordinates, Scale Product, Set Direction/Point/Vector components, Subtract Directions/Points, Transform to Local/World Direction/Point, Uniform Scale
+
+### Shading
+- Lerp Color, Lightness, Saturation, Set Color
+
+### Text
+- Join, Replace, Set Text, Substring
+
+### Physics (2D and 3D)
+- Add Explosion Force, Add Force, Change Mass, Change Velocity, Gravity Scale, Is Kinematic, Trace Line, Overlap Box/Circle/Sphere, Use Gravity
+
+### Renderer
+- Change Material Color, Float, Texture, Change Sprite
+
+### Scenes
+- Load Scene, Unload Scene
+
+### Storage
+- Delete Game, Load Game, Load Latest Game, Reset Game, Save Game
+
+### Testing
+- Tester
+
+### Time
+- Time Scale, Wait Frames, Wait Seconds
+
+### Transforms
+- Change Position, Rotation, Scale, Clear Parent, Look At, Set Parent
+
+### UI
+- Canvas Group Alpha, Block Raycasts, Interactable
+- Change Dropdown, Font Size, Graphic Color, Height, Image, Input Field, Slider, Text, Toggle, Width
+- Focus On Submit, Unfocus
+
+### Variables
+- Change ID, Clear List, Collect Characters/Markers, Filter List, Iterator (Next/Previous/Random/Loop), Move List, Remove from List, Reverse, Shuffle, Sort (Alphabetically/By Distance), Swap List
+
+### Visual Scripting
+- Activate Hotspots, Broadcast Message, Check Conditions, Emit Signal, Invoke Method, Restart Instructions, Run Actions/Conditions/Triggers, Stop Actions/Conditions/Triggers
+
+---
+
+## Events and Conditions
+
+### Audio Events and Conditions
+- On Change Ambient/Master/Music/Sound Effects/Speech/UI Volume
+- Is Ambient/Music/Sound Effect/Speech/UI Playing
+- Is Speech Target Playing
+
+### Camera Events and Conditions
+- On Camera Change, On Change from/to Shot
+- Is Shot Active
+
+### Character Events and Conditions
+- On Become NPC/Player, On Change Model, On Die, On Revive
+- Animation States, Busy Status, Availability of Arms/Legs, Humanoid status
+
+### Combat Events and Conditions
+- On Defense Change, On Dodge, On Invincibility Change, On Poise Break/Change, On Target Change
+- Is Invincible
+
+### Navigation Events and Conditions
+- On Dash, On Jump, On Land, On Step
+- Is Airborne, Is Dashing, Is Grounded, Is Idle, Is Moving, Raycast Floor
+
+### Ragdoll Events
+- On Recover Ragdoll, On Start Ragdoll
+
+### Input Events and Conditions
+- On Cursor Click, On Input Button, On Input Flick, On Touch
+- Is Gamepad Button Held/Pressed/Released, Is Input Held/Pressed/Released, Is Key Held/Pressed/Released, Is Mouse Held/Pressed/Released
+
+### Interactive Events
+- On Blur, On Focus, On Interact
+
+### Lifecycle Events
+- On App Focus, On App Pause, On App Quit, On Become Invisible/Visible, On Disable/Enable, On Fixed Update, On Interval, On Invoke, On Late Update, On Start, On Update
+
+### Physics Events
+- On Collide, On Collide Exit, On Trigger Enter/Exit/Stay (with Tag)
+
+### Storage Events
+- On Delete, On Load, On Save
+
+### UI Events
+- On Deselect, On Hover Enter/Exit, On Select
+
+### Variables Events
+- On Global/Local List/Name Variable Change
+
+### Custom Events and Conditions
+- Various conditions for audio, cameras, characters, combat, interaction, navigation, physics, storage, UI, variables, and visual scripting
+
+---
+
+## Advanced Features
+
+### Data Structures
+- Unique ID, Singleton, Dictionary, Hash Set, Linked List, Matrix 2D, Tree, Ring Buffer
+
+### State Machines and Behavior Trees
+- Setup, Nodes, Logic, GOAP, Utility AI
+
+### Perception System
+- Awareness, Sensors (Sight, Hearing, Smell, Feel, Luminance, Camouflage, Obstruction, Din, Evidence)
+- Events and instructions for tracking awareness, evidence, and sensory inputs
+
+### Shooter Module
+- Setup, Weapons, Fire Modes, Projectiles, Sights, Biomechanics, Ammo, Reloads, Wind
+
+### Inventory System
+- Setup, Items, Properties, Sockets, Equipping, Crafting, Bags, Equipment, Loot Tables, Currencies, Merchants, Tinkering
+
+### Stats System
+- Setup, Classes, Attributes, Traits, Formulas, Tables, Stat Modifiers, Status Effects
+
+### Quests System
+- Setup, Tasks, Tracking, Points of Interest, Journal
+
+### Dialogue System
+- Setup, Nodes, Dynamic Values, Animation Timeline, Tags, Actors, Expressions, Skins
+
+---
+
+This documentation serves as a comprehensive guide for developers using the Game Creator framework, detailing every aspect from basic character control to complex AI behavior and inventory management, all accessible through visual scripting and custom installs.
+---
+
+## [4] Inventory Documentation
+# Inventory Documentation Overview
+
+This documentation provides an extensive overview of the Inventory system and Game Creator features, including initialization, scripting, character control, camera management, audio handling, physics, UI, and more.
+
+## Core Modules and Features
+
+### Characters
+- Components: Animation, Animator, Gestures, States, Inverse Kinematics (Feet Align, Look at Target), Footstep Sounds, Ragdoll, Skeleton Markers
+- Interaction: Busy Handles, Scripting, Custom IK
+
+### Cameras
+- Controllers: Camera Controller, Camera Shots
+- Visual Scripting Actions: Change to Shot, Revert to Previous Shot, Set Main Shot Properties
+- Properties: Culling Mask, Field of View, Orthographic Size, Projection, Smooth Time
+- Effects: Shakes (Burst, Sustain), Stop Camera Shake
+
+### Animation
+- Actions: Change Animator Float, Integer, Layer, Blend Shape, Play Animation Clip, Set Animation, Set Animator Boolean, Trigger
+
+### Application
+- Controls: Open Web Page, Quit Application
+
+### Cursor
+- Properties: Cursor Texture, Visibility, Lock Cursor
+
+### Audio
+- Controls: Audio Mixer Parameter, Audio Source Pitch and Volume, Change Ambient, Master, Music, Sound Effects, Speech, UI volumes
+- Actions: Play, Stop Ambient, Music, Sound Effect, Speech on Game Object
+
+### Characters (continued)
+- First Person: Change Bone, Max Pitch, Sensitivity, Smooth Time, Target Follow
+- Third Person: Change Aim, Alignment, Max Pitch, Sensitivity
+- Head Bobbing and Leaning: Enable/Disable, Lock on adjustments
+- Combat: Invincibility, Poise, Targeting (Add, Clear, Cycle Targets)
+- Footsteps: Change Sounds, Set Active, Play Footstep
+- IK: Active Feet, Lean, Look, Clear Looking Around, Start/Stop Looking At
+
+### Interaction
+- Interact, Cancel
+
+### Navigation
+- Dash, Jump, Move Direction, Move To, Set Character Driver, Set Character Rotation, Start/Stop Following, Stop Move, Teleport
+
+### Player
+- Change Player, Set Player Input Properties (Axonometry, Can Collide, Can Jump, Angular Speed, Gravity, Height, Jump Force, Mass, Movement Speed, Radius, Terminal Velocity, Time Mode, Is Controllable)
+- Kill Character, Mannequin Position/Rotation/Scale, Reset Vertical Velocity, Revive Character
+
+### Ragdoll
+- Recover from Ragdoll, Start Ragdoll
+
+### Visuals
+- Attach/Drop/Put on/Remove Prop, Change Model, Take off Skin Mesh
+
+### Debug
+- Beep, Clear Console, Comment, Frame Step, Log Number/Text, Pause Editor, Toggle Console, Console Commands, Gizmos
+
+### Game Objects
+- Change Layer, Name, Tag, Destroy, Instantiate, Set Active, Toggle Active
+
+### Components
+- Add, Disable, Enable, Remove Component, Disable/Enable Collider and Renderer
+
+### Pooling
+- Pool Destroy, Pool Prewarm
+
+### Input
+- Disable Input Action/Map, Display Touchstick Left/Right, Enable Input Action/Map
+
+### Lights
+- Light Color, Intensity
+
+### Math
+- Arithmetic: Absolute Number, Add, Clamp, Cosine, Divide, Increment, Modulus, Multiply, Set Number, Sign, Sine, Subtract, Tangent
+- Boolean: AND, NAND, NOR, OR, Set, Toggle
+- Geometry: Add Directions/Points, Clamp, Cross Product, Distance, Dot Product, Normalize, Project on Plane, Reflect on Plane, Remap Coordinates, Scale Product, Set Direction/Point/Vector X/Y/Z, Subtract Directions/Points, Transform to Local/World Direction/Point, Uniform Scale
+
+### Shading
+- Lerp Color, Lightness, Saturation, Set Color
+
+### Text
+- Join, Replace, Set Text, Substring
+
+### Physics
+- 2D: Add Explosion Force, Add Force, Change Mass, Change Velocity, Gravity Scale, Is Kinematic, Trace Line, Overlap Box/Circle
+- 3D: Add Explosion Force, Add Force, Change Mass, Change Velocity, Is Kinematic, Overlap Box/Sphere, Trace Line, Use Gravity
+
+### Renderer
+- Change Material Color, Float, Texture, Change Material, Change Sprite
+
+### Scenes
+- Load Scene, Unload Scene
+
+### Storage
+- Delete Game, Load Game, Load Latest Game, Reset Game, Save Game
+
+### Testing
+- Tester
+
+### Time
+- Time Scale, Wait Frames, Wait Seconds
+
+### Transforms
+- Change Position, Rotation, Scale, Clear Parent, Look At, Set Parent
+
+### UI
+- Canvas Group Alpha, Block Raycasts, Interactable
+- Change Dropdown, Font Size, Graphic Color, Height, Image, Input Field, Slider, Text, Toggle, Width
+- Focus On Submit, Unfocus
+
+### Variables
+- Change ID, Clear List, Collect Characters/Markers, Filter List, Iterator (Next, Previous, Random, Loop), List Operations (Move, Remove, Reverse, Shuffle, Sort Alphabetically/By Distance, Swap)
+
+### Visual Scripting
+- Activate Hotspots, Broadcast Message, Check Conditions, Emit Signal, Invoke Method, Restart Instructions, Run Actions/Conditions/Triggers, Stop Actions/Conditions/Triggers, Custom Instructions
+
+### Triggers and Events
+- Audio, Cameras, Characters, Combat, Navigation, Ragdoll, Input, Interactive, Lifecycle, Logic, Physics, Storage, UI, Variables
+
+### Conditions
+- Audio, Cameras, Characters, Combat, Interaction, Navigation, Properties, Visuals, Game Objects, Input, Math, Boolean, Geometry, Physics, Platforms, Scenes, Storage, Text, Transforms, Variables, Visual Scripting
+
+### Advanced
+- Audio Data Structures: Unique ID, Singleton, Dictionary, Hash Set, Link List, Matrix 2D, Tree, Ring Buffer, State Machine, Spatial Hash, Variables API
+
+### Save & Load
+- Custom Data, Custom Location, Custom Encryption, Remember Tween
+
+### Releases
+- Inventory, Dialogue, Stats, Quests, Behavior, Perception, Shooter
+
+## Inventory Specifics
+
+### Setup
+- Items, Properties, Sockets, Equipping, Crafting, Bags, Equipment, Loot Tables, Currencies, Merchants, Tinkering
+
+### Visual Scripting Conditions
+- Can Add, Has Item, Has Runtime Item, Is Overloaded, Is Type of Item, Is Usable
+
+### Bags
+- Enough Space
+
+### Cooldowns
+- Is Item Cooldown, Is Runtime Item Cooldown
+
+### Equipment
+- Can Equip, Is Equipment Slot Free, Is Equippable, Is Equipped, Is Runtime Item Equipped
+
+### Merchant
+- Can Buy, Can Sell
+
+### Properties
+- Item has Property, Runtime Item has Property
+
+### Tinker
+- Can Craft, Can Dismantle, Enough Ingredients, Is Craftable, Is Dismantable
+
+### UI
+- Is Bag UI Open, Is Merchant UI Open, Is Tab UI Active, Is Tinker UI Open
+
+### Wealth
+- Compare Wealth
+
+### Events
+- Inventory On Add, On Drop Item, On Instantiate Item, On Remove Currency
+- Equipment On Equip, On Unequip
+- Merchant On Buy, On Sell
+- Sockets On Socket Attach, On Socket Detach
+- Tinker On Craft, On Dismantle
+- UI On Close/Open Bag UI, Merchant UI, Tinker UI
+
+### Instructions
+- Inventory: Bags Add/Remove Item, Increment Bag Height/Width, Move Content/Wealth to Bag
+- Cooldowns: Add/Clear/Reset Item and Runtime Item Cooldown
+- Currency: Change Currency
+- Equipment: Equip/Unequip Item and Runtime Item
+- Loot: Instantiate Item, Loot Table
+- Sockets: Attach/Detach Runtime Item
+- UI: Close/Open Bag UI, Merchant UI, Tinker UI, Deselect Item, Set Bag UI, Set Drop/Split/Transfer Amount
+- Variables: Set Item, Set Runtime Item
+
+## Dialogue, Stats, Quests, Behavior, Perception, Shooter
+
+- Dialogue: Setup, Nodes, Dynamic Values, Animation Timeline, Tags, Actors, Expressions, Skins, UI, Visual Scripting Conditions, Events, Instructions
+- Stats: Setup, Classes, Attributes, Traits, Formulas, Tables, Stat Modifiers, Status Effects, UI, Visual Scripting Conditions, Events, Instructions
+- Quests: Setup, Tasks, Tracking, Points of Interest, Journal, Visual Scripting Conditions, Events, Instructions, UI
+- Behavior: Setup, State Machines, Nodes, Logic, Behavior Trees, GOAP, Utility AI, Visual Scripting Conditions, Events, Instructions
+- Perception: Setup, Awareness, Sensors (Sight, Hearing, Smell, Feel), Luminance, Camouflage, Obstruction, Evidence, Visual Scripting Conditions, Events, Instructions, UI
+- Shooter: Setup, Weapons, Fire Modes, Projectiles, Sights, Biomechanics, Ammo, Reloads, Wind, UI, Usage, Visual Scripting Conditions
+
+This documentation serves as a comprehensive reference for developers using the Game Creator framework, covering all aspects from basic setup to advanced scripting and event handling.
+---
+
+## [5] Behavior Documentation
+# Game Creator Behavior Documentation Overview
+
+This documentation provides an extensive reference for the **Game Creator** asset, detailing its behavior types, scripting capabilities, and component functionalities. It serves as a comprehensive guide for developers to implement and customize game behaviors effectively.
+
+---
+
+## Core Sections and Features
+
+### Characters
+- Components: Animation, Animator, Gestures, States, Inverse Kinematics (Feet Align, Look at Target)
+- Footstep Sounds
+- Ragdoll: Skeleton Markers
+- Interaction: Busy Handles
+
+### Scripting
+- Character Custom IK
+- Visual Scripting: Actions, Instructions, Animations (Change Animator Float, Integer, Layer, Blend Shape, Play Animation Clip, Set Animation)
+- Application Controls: Open Web Page, Quit Application
+- Cursor Management: Texture, Visibility, Lock
+
+### Audio
+- Audio Mixer Parameters
+- Audio Source Controls: Pitch, Volume
+- Volume Controls: Ambient, Master, Music, Sound Effects, Speech, UI
+- Audio Actions: Play, Stop, Fade (Ambient, Music)
+- Sound Effects and Speech Management
+
+### Cameras
+- Camera Controller and Shots
+- Visual Scripting Actions: Change to Shot, Revert to Previous Shot
+- Camera Properties: Culling Mask, Field of View, Orthographic Size, Projection, Smooth Time
+- Camera Effects: Shakes (Burst, Sustain), Stop Shake
+
+### Animation
+- Change Duration, Bone, Max Pitch, Sensitivity, Smooth Time, Target Follow
+- First Person and Third Person Controls: Head Bobbing, Head Leaning, Lock On, Look Offset
+
+### Characters (Advanced)
+- Animation State Management: Change Smooth Time, Change State Weight, Play Gesture, Stop Gestures
+- Busy State: Set Available, Set Busy
+- Combat: Invincibility, Poise
+- Targeting: Add/Remove Target Candidate, Cycle Targets, Set Target
+- Footsteps: Change Sounds, Set Active, Play Footstep
+- IK: Activate Feet IK, Lean IK, Look IK, Clear Looking Around
+
+### Interaction and Navigation
+- Interaction: Interact, Cancel
+- Navigation: Dash, Jump, Move Direction, Move To, Set Character Driver/Rotation, Start/Stop Following, Teleport
+
+### Player Controls
+- Change Player Input Properties: Axonometry, Collision, Jump, Angular Speed, Gravity, Height, Jump Force, Mass, Movement Speed, Radius, Terminal Velocity, Time Mode, Controllability
+- Character Management: Kill, Revive, Reset Vertical Velocity
+- Ragdoll: Start, Recover
+
+### Visuals
+- Attach/Drop Props
+- Change Model
+- Put On/Remove Skin Mesh
+
+### Debugging
+- Beep, Clear Console, Comment, Frame Step, Log Number/Text, Pause Editor, Toggle Console, Gizmos
+
+### Game Objects
+- Change Layer, Name, Tag
+- Destroy, Instantiate, Set Active, Toggle Active
+
+### Components
+- Add/Remove Component
+- Enable/Disable Collider, Renderer
+
+### Pooling
+- Pool Destroy, Prewarm
+
+### Input
+- Enable/Disable Input Action/Map
+- Display Touchstick (Left/Right)
+
+### Lights
+- Change Light Color, Intensity
+
+### Math
+- Arithmetic Operations: Add, Subtract, Multiply, Divide, Modulus, Increment, Clamp, Absolute, Sign, Cosine, Sine, Tangent
+- Boolean Logic: AND, OR, NAND, NOR, Toggle
+- Geometry: Add Directions/Points, Clamp, Cross Product, Distance, Dot Product, Normalize, Project on Plane, Reflect on Plane, Remap Coordinates, Scale Product, Set Direction/Point/Vector, Subtract Directions/Points, Transform to Local/World Direction/Point, Uniform Scale
+
+### Shading
+- Lerp Color, Lightness, Saturation
+- Set Color
+
+### Text
+- Join, Replace, Set Text, Substring
+
+### Physics
+- 2D and 3D Physics: Add Explosion Force, Add Force, Change Mass, Change Velocity, Gravity Scale, Is Kinematic, Trace Line, Overlap Box/Circle/Sphere
+- Use Gravity
+
+### Renderer
+- Change Material Color, Float, Texture
+- Change Sprite
+
+### Scenes
+- Load, Unload
+
+### Storage
+- Delete Game, Load Game, Load Latest Game, Reset Game, Save Game
+
+### Testing
+- Tester
+
+### Time
+- Time Scale, Wait Frames, Wait Seconds
+
+### Transforms
+- Change Position, Rotation, Scale
+- Clear Parent, Look At, Set Parent
+
+### UI
+- Canvas Group: Alpha, Block Raycasts, Interactable
+- Change Dropdown, Font Size, Graphic Color, Height, Image, Input Field, Slider, Text, Toggle, Width
+- Focus On Submit, Unfocus
+
+### Variables
+- Change ID, Clear List, Collect Characters/Markers, Filter List, Iterator (Next, Previous, Random, Loop), Move List, Remove from List, Reverse, Shuffle, Sort (Alphabetically, by Distance), Swap List
+
+### Visual Scripting
+- Activate Hotspots, Broadcast Message, Check Conditions, Emit Signal, Invoke Method, Restart Instructions, Run Actions/Conditions/Triggers, Stop Actions/Conditions/Triggers
+
+### Triggers and Events
+- Audio, Cameras, Characters, Combat, Navigation, Ragdoll, Input, Interactive, Lifecycle, Logic, Physics, Storage, UI, Variables
+
+### Conditions
+- Audio, Cameras, Characters, Combat, Interaction, Navigation, Properties, Visuals, Game Objects, Input, Math, Boolean, Geometry, Physics, Platforms, Scenes, Storage, Text, Transforms, Variables, Visual Scripting
+
+### Advanced Features
+- Audio Data Structures: Unique ID, Singleton, Dictionary, Hash Set, Linked List, Matrix 2D, Tree, Ring Buffer
+- State Machine, Spatial Hash, API Properties
+- Save & Load: Custom Data, Custom Location, Custom Encryption, Remember Tween
+
+### Inventory System
+- Setup, Items, Properties, Sockets, Equipping, Crafting, Bags, Equipment, Loot Tables, Currencies, Merchants, Tinkering
+
+### Visual Scripting for Inventory
+- Conditions, Events, Instructions, UI Management
+
+### Dialogue System
+- Setup, Nodes, Dynamic Values, Animation Timeline, Tags, Actors, Expressions, Skins, UI, Visual Scripting
+
+### Stats System
+- Setup, Classes, Attributes, Traits, Formulas, Tables, Stat Modifiers, Status Effects, UI, Visual Scripting
+
+### Quests System
+- Setup, Tasks, Tracking, Points of Interest, Journal, Visual Scripting
+
+### Behavior System
+- Setup, State Machines, Behavior Trees, GOAP, Utility AI, Visual Scripting
+
+### Perception System
+- Awareness, Sensors (Sight, Hearing, Smell, Feel), Luminance, Camouflage, Obstruction, Evidence, Visual Scripting
+
+### Shooter System
+- Setup, Weapons, Fire Modes, Projectiles, Sights, Biomechanics, Ammo, Reloads, Wind, UI, Usage, Visual Scripting
+
+---
+
+This documentation is designed to be a one-stop reference for all aspects of the Game Creator asset, enabling developers to build complex, interactive, and dynamic game behaviors with ease.
+---
+
+## [6] Variables - Documentation
+# Game Creator Variables Documentation Overview
+
+This documentation provides an extensive list of variables, actions, conditions, events, and instructions available within the Game Creator framework. It covers a wide range of modules including Characters, Animation, Cameras, Audio, UI, Physics, Inventory, Quests, Behavior, Perception, Shooter mechanics, and more.
+
+## Key Sections and Functionalities
+
+### Characters
+- Components: Animation, Animator, Gestures, States, Inverse Kinematics (Feet Align, Look at Target), Footstep Sounds, Ragdoll, Skeleton Markers.
+- Interaction: Busy Handles, Scripting, Custom IK.
+- Actions: Change Animator parameters (Float, Integer, Boolean, Trigger), Play Animation Clips, Set Animation States.
+- Combat: Invincibility, Poise, Targeting (Add, Clear, Cycle Targets).
+- Movement: Dash, Jump, Move Direction, Teleport, Follow, Lock On.
+- Player Properties: Change movement speed, jump force, gravity, mass, radius, terminal velocity, and control states.
+- Ragdoll: Start and recover from ragdoll state.
+- Visuals: Attach or remove props and skins.
+
+### Cameras
+- Camera Controller and Shots: Change to shot, revert, set main shot properties.
+- Properties: Change culling mask, field of view, orthographic size, projection, smooth time.
+- Shakes: Burst and sustain camera shakes, stop shakes.
+
+### Audio
+- Mixer Parameters: Change pitch, volume (ambient, master, music, sound effects, speech, UI).
+- Actions: Play and stop ambient sounds, music, sound effects, speech, UI sounds.
+- Events: On change volume events for various audio channels.
+
+### UI
+- Canvas Group: Alpha, block raycasts, interactable.
+- Controls: Change dropdown, font size, graphic color, height, image, input field, slider, text, toggle, width.
+- Focus management: Focus on submit, unfocus.
+- UI Events: On hover enter/exit, on select/deselect.
+
+### Physics
+- 2D and 3D physics actions: Add explosion force, add force, change mass, velocity, gravity scale, check kinematic state.
+- Overlap and trace functions: Overlap box, circle, sphere; trace line.
+- Collision events: On collide, on trigger enter/exit/stay with tags.
+
+### Input
+- Enable/disable input actions and maps.
+- Display touchsticks.
+- Input events: On cursor click, button press, flick, touch.
+
+### Variables
+- Change ID, clear lists, collect characters or markers.
+- Filter lists, iterate (next, previous, random, loop).
+- List operations: Move, remove, reverse, shuffle, sort alphabetically or by distance, swap.
+- Events: On global/local list or name variable change.
+
+### Visual Scripting
+- Actions: Activate hotspots, broadcast messages, run/stop actions and conditions, invoke methods.
+- Conditions: AND, OR, custom conditions.
+- Triggers: Events and custom triggers.
+
+### Inventory
+- Setup: Items, properties, sockets, equipping, crafting, bags, equipment, loot tables, currencies, merchants, tinkering.
+- Conditions: Can add, has item, is overloaded, is usable, cooldowns.
+- Events: On add, drop, instantiate, remove items; currency changes; equipment equip/unequip; merchant buy/sell.
+- Instructions: Add/remove items, cooldowns, change currency, equip/unequip items, instantiate loot.
+- UI: Open/close bag, merchant, tinker UI; set drop/split/transfer amounts.
+
+### Quests
+- Setup: Quests, tasks, tracking, points of interest, journal.
+- Conditions: Quest/task status checks (active, completed, failed, abandoned).
+- Events: On quest/task activate, complete, fail, abandon.
+- Instructions: Activate/deactivate quests, track/untrack, complete/fail tasks.
+
+### Behavior and AI
+- State Machines, Behavior Trees, GOAP, Utility AI.
+- Nodes for logic and actions.
+- Events: On processor start/finish, update.
+- Instructions: Add/remove goals, update action plans.
+
+### Perception
+- Awareness sensors: Sight, hearing, smell, feel.
+- Evidence handling: Relay, tamper, restore.
+- Events: On awareness level/stage change, on notice evidence, on hear/see/smell.
+- Instructions: Track/untrack awareness, increase/decrease awareness, emit noise/scent.
+
+### Shooter
+- Setup: Weapons, fire modes, projectiles, sights, biomechanics, ammo, reloads, wind.
+
+## Additional Modules
+- Math: Arithmetic, trigonometry, boolean logic.
+- Geometry: Vector operations, transformations.
+- Renderer: Change material properties, sprite changes.
+- Scenes: Load/unload scenes.
+- Storage: Save/load/delete game data.
+- Debug: Console commands, logs, pause editor.
+- Lights: Change color and intensity.
+- Time: Scale time, wait frames/seconds.
+- Transforms: Change position, rotation, scale, parenting.
+- UI: Canvas group management, dropdowns, sliders, toggles, text changes.
+
+---
+
+This overview encapsulates the extensive capabilities and modular structure of the Game Creator system, enabling developers to manage game logic, character behavior, UI, audio, physics, and more through a comprehensive set of variables, events, conditions, and instructions.
+---
+
+## [7] Global Name Variables
+# Global Name Variables and Game Creator Documentation Overview
+
+This document provides an extensive list of global name variables and related components used within the Game Creator framework. It serves as a reference for developers to understand and utilize various features, scripting actions, and game mechanics.
+
+## Main Categories and Components
+
+### Characters
+- Components: Animation, Animator, Gestures, States, Inverse Kinematics (IK), Feet Align, Look at Target, Footstep Sounds, Ragdoll, Skeleton Markers
+- Interaction: Busy Handles, Scripting, Character Custom IK
+
+### Cameras
+- Camera Controller, Camera Shots, Visual Scripting Actions
+- Actions include: Change to Shot, Revert to Previous Shot, Set Main Shot Properties, Change Culling Mask, Field of View, Orthographic Size, Projection, Smooth Time
+- Shakes: Shake Camera Burst, Sustain, Stop Sustain, Stop Bursts
+
+### Animation
+- Change Animator Float, Integer, Layer, Blend Shape
+- Play Animation Clip, Set Animation, Set Animator Boolean, Trigger
+
+### Application
+- Open Web Page, Quit Application
+
+### Cursor
+- Cursor Texture, Visibility, Lock Cursor
+
+### Audio
+- Audio Mixer Parameter, Audio Source Pitch and Volume
+- Change volumes: Ambient, Master, Music, Sound Effects, Speech, UI
+- Play and Stop: Ambient, Music, Sound Effect, Speech, UI sound
+
+### Characters (continued)
+- Animation: Change Smooth Time, Change State Weight, Enter State, Play Gesture, Stop Gestures, Stop State
+- Busy: Set Available, Set Busy
+- Combat: Invincibility, Set Invincible, Poise, Set Poise
+- Targeting: Add Target Candidate, Clear Target, Cycle Targets (Closest, Direction, Next, Previous), Remove Target Candidate, Set Target
+- Footsteps: Change Footstep Sounds, Set Active, Play Footstep
+- IK: Active Feet IK, Lean IK, Look IK, Clear Looking Around, Start/Stop Looking At
+
+### Interaction
+- Interact, Cancel
+
+### Navigation
+- Dash, Jump, Move Direction, Move To, Set Character Driver, Set Character Rotation, Start/Stop Following, Stop Move, Teleport Player
+
+### Player
+- Change Player, Set Player Input
+
+### Properties
+- Change Axonometry, Can Collide, Can Jump, Change Angular Speed, Gravity, Height, Jump Force, Mass, Movement Speed, Radius, Terminal Velocity, Time Mode, Is Controllable, Kill Character, Mannequin Position/Rotation/Scale, Reset Vertical Velocity, Revive Character
+
+### Ragdoll
+- Recover from Ragdoll, Start Ragdoll
+
+### Visuals
+- Attach/Drop Prop, Put on/Remove Skin Mesh
+
+### Debug
+- Beep, Clear Console, Comment, Frame Step, Log Number/Text, Pause Editor, Toggle Console, Close/Open Console, Toggle Gizmos
+
+### Game Objects
+- Change Layer, Name, Tag, Destroy, Instantiate, Set Active, Toggle Active
+
+### Components
+- Add Component, Disable/Enable Collider, Disable/Enable Renderer, Remove Component
+
+### Pooling
+- Pool Destroy, Pool Prewarm
+
+### Input
+- Disable Input Action/Map, Display Touchstick Left/Right, Enable Input Action/Map
+
+### Lights
+- Light Color, Intensity
+
+### Math
+- Arithmetic: Absolute Number, Add, Clamp, Cosine, Divide, Increment, Modulus, Multiply, Set Number, Sign, Sine, Subtract, Tangent
+- Boolean: AND, NAND, NOR, OR, Set, Toggle
+- Geometry: Add Directions/Points, Clamp, Cross Product, Distance, Dot Product, Normalize, Project on Plane, Reflect on Plane, Remap Coordinates, Scale Product, Set Direction/Point/Vector X/Y/Z, Subtract Directions/Points, Transform to Local/World Direction/Point, Uniform Scale
+
+### Shading
+- Lerp Color, Lightness, Saturation, Set Color
+
+### Text
+- Join, Replace, Set Text, Substring
+
+### Physics 2D and 3D
+- Add Explosion Force, Add Force, Change Mass, Change Velocity, Gravity Scale, Is Kinematic, Trace Line, Overlap Box/Circle/Sphere
+
+### Renderer
+- Change Material Color, Float, Texture, Change Material, Change Sprite
+
+### Scenes
+- Load Scene, Unload Scene
+
+### Storage
+- Delete Game, Load Game, Load Latest Game, Reset Game, Save Game
+
+### Testing
+- Tester
+
+### Time
+- Time Scale, Wait Frames, Wait Seconds
+
+### Transforms
+- Change Position, Rotation, Scale, Clear Parent, Look At, Set Parent
+
+### UI
+- Canvas Group Alpha, Block Raycasts, Interactable
+- Change Dropdown, Font Size, Graphic Color, Height, Image, Input Field, Slider, Text, Toggle, Width
+- Focus On Submit, Unfocus
+
+### Variables
+- Change ID, Clear List, Collect Characters/Markers, Filter List, Iterator Next/Previous/Random, Loop List, Move List, Remove from List, Reverse List, Shuffle List, Sort List Alphabetically/By Distance, Swap List
+
+### Visual Scripting
+- Activate Hotspots, Broadcast Message, Check Conditions, Emit Signal, Invoke Method, Restart Instructions, Run Actions/Conditions/Triggers, Stop Actions/Conditions/Triggers
+
+### Triggers and Events
+- Audio, Cameras, Characters, Combat, Navigation, Ragdoll, Input, Interactive, Lifecycle, Logic, Physics, Storage, UI, Variables
+
+### Conditions
+- Audio, Cameras, Characters, Combat, Interaction, Navigation, Properties, Visuals, Game Objects, Input, Math, Geometry, Physics, Platforms, Scenes, Storage, Text, Transforms, Variables, Visual Scripting
+
+### Advanced
+- Audio Data Structures: Unique ID, Singleton, Dictionary, Hash Set, Link List, Matrix 2D, Tree, Ring Buffer
+- State Machine, Spatial Hash, Variables API, Properties, Save & Load, Custom Data, Custom Location, Custom Encryption, Remember Tween
+
+### Releases
+- Inventory Setup: Items, Properties, Sockets, Equipping, Crafting, Bags, Equipment, Loot Tables, Currencies, Merchants, Tinkering
+- Visual Scripting Conditions for Inventory, Cooldowns, Currency, Equipment, Merchant, Properties, Tinker, UI, Wealth
+- Events and Instructions for Inventory, Cooldowns, Currency, Equipment, Loot, Sockets, UI
+
+### Dialogue
+- Setup Dialogues, Nodes, Dynamic Values, Animation Timeline, Tags, Actors, Expressions, Skins, User Interface, Visual Scripting Conditions, Events, Instructions
+
+### Stats
+- Setup Classes, Attributes, Traits, Formulas, Tables, Stat Modifiers, Status Effects, User Interface, Visual Scripting Conditions, Events, Instructions
+
+### Quests
+- Setup Quests, Tasks, Tracking, Points of Interest, Journal, Visual Scripting Conditions, Events, Instructions, User Interface
+
+### Behavior
+- Setup State Machines, Nodes, Logic, Behavior Trees, GOAP, Utility AI, Visual Scripting Conditions, Events, Instructions
+
+### Perception
+- Setup Awareness, Sensors (Sight, Hearing, Smell, Feel), Luminance, Camouflage, Obstruction, Evidence, Visual Scripting Conditions, Events, Instructions, User Interface
+
+### Shooter
+- Setup Weapons, Fire Modes, Projectiles, Sights, Biomechanics, Ammo, Reloads, Wind, User Interface Usage, Visual Scripting Conditions
+
+---
+
+This comprehensive list serves as a detailed index for developers working with the Game Creator framework, providing quick access to scripting actions, conditions, events, and instructions across various game development domains.
+---
+
+## [8] Stats Documentation
+# Game Creator Stats Documentation Overview
+
+This documentation provides an extensive reference for the Game Creator system, covering a wide range of modules and functionalities essential for game development. The content is organized into categories such as Characters, Animation, Cameras, Audio, Interaction, Navigation, Input, Physics, UI, Variables, Visual Scripting, and many more.
+
+---
+
+## Key Modules and Features
+
+### Characters
+- Components include animation, gestures, inverse kinematics (IK), ragdoll physics, skeleton markers, and interaction.
+- Custom IK options allow for feet alignment, look-at targets, and footstep sounds.
+- Ragdoll support includes recovery and start ragdoll states.
+- Character control includes busy states, combat states (invincibility, poise), targeting, footsteps, and interaction.
+
+### Animation
+- Animator controls include changing floats, integers, layers, blend shapes, and playing animation clips.
+- Supports setting animator booleans and triggers.
+- Animation states can be changed with smooth time adjustments.
+
+### Cameras
+- Camera controller supports shots, smooth transitions, shakes (burst and sustain), and zoom levels.
+- First-person and third-person camera controls include bone changes, pitch, sensitivity, and head bobbing/leaning.
+- Lock-on and look controls with adjustable anchors, offsets, and targets.
+
+### Audio
+- Audio mixer parameters can be adjusted for pitch, volume (ambient, master, music, sound effects, speech, UI).
+- Supports playing and stopping ambient sounds, music, sound effects, speech, and UI sounds.
+- Fade controls for ambient and music audio.
+
+### Interaction and Navigation
+- Interaction includes busy handles and scripting for character interaction.
+- Navigation supports dash, jump, move direction, teleport, and following targets.
+- Player input properties include axonometry, collision, jump ability, angular speed, gravity, height, jump force, mass, movement speed, radius, terminal velocity, and time mode.
+- Player control includes kill, revive, and ragdoll states.
+
+### Visuals and Debugging
+- Visuals module supports attaching/dropping props, changing models, and skin mesh management.
+- Debugging tools include console commands, logs, frame stepping, and toggling gizmos.
+
+### Game Objects and Components
+- Supports changing layers, names, tags, destroying, instantiating, and toggling active states.
+- Component management includes adding, enabling, disabling, and removing components and colliders.
+
+### Pooling
+- Pool management includes creating, destroying, and prewarming pools.
+
+### Input
+- Input management supports enabling/disabling input actions and maps, and displaying touchsticks.
+
+### Math and Boolean Operations
+- Arithmetic operations include addition, subtraction, multiplication, division, modulus, clamping, trigonometric functions, and sign determination.
+- Boolean operations include AND, OR, NAND, NOR, toggling, and setting boolean values.
+
+### Geometry
+- Geometry functions include adding directions and points, clamping, cross product, distance calculations, dot product, normalization, projection, reflection, remapping coordinates, scaling, and transformations between local and world space.
+
+### Physics
+- Physics operations cover 2D and 3D forces, mass changes, velocity changes, gravity scale, kinematic states, overlap checks (box, circle, sphere), and raycasting.
+
+### Renderer
+- Renderer controls include changing material colors, floats, textures, and sprites.
+
+### Scenes and Storage
+- Scene management includes loading and unloading scenes.
+- Storage supports deleting, loading, resetting, and saving game data.
+
+### Testing and Time
+- Testing tools include testers and time controls such as time scale, waiting frames, and waiting seconds.
+
+### Transforms
+- Transformations include changing position, rotation, scale, clearing parent, looking at targets, and setting parents.
+
+### UI
+- UI controls include canvas group alpha, raycast blocking, interactability, dropdowns, font size, graphic color, height, images, input fields, sliders, text, toggles, width, focus, submit, and unfocus.
+
+### Variables
+- Variable management includes changing IDs, clearing lists, collecting characters and markers, filtering lists, iterators, randomization, looping, moving, removing, reversing, shuffling, sorting, swapping, and more.
+
+### Visual Scripting
+- Visual scripting supports activating hotspots, broadcasting messages, checking conditions, emitting signals, invoking methods, restarting instructions, running/stopping actions and conditions, and custom instructions.
+
+### Events and Conditions
+- Extensive event handling for audio, cameras, characters, combat, navigation, ragdoll, input, interaction, lifecycle, logic, physics, storage, UI, variables, and custom events.
+- Conditions include checks for audio states, camera shots, character states, combat states, interaction capabilities, navigation states, ragdoll states, input states, physics checks, platform checks, scene states, storage states, text comparisons, transform relationships, variable states, and more.
+
+### Inventory and Releases
+- Inventory management includes setup, items, properties, sockets, equipping, crafting, bags, equipment, loot tables, currencies, merchants, tinkering, and UI.
+- Releases cover dialogue, stats, quests, behavior, perception, shooter mechanics, and user interface.
+
+---
+
+This documentation serves as a comprehensive guide for developers using the Game Creator system, providing detailed references for scripting, animation, interaction, UI, and gameplay mechanics.
+---
+
+## [9] Dialogue - Documentation
+# Dialogue Documentation and Game Creator Features Overview
+
+This documentation provides an extensive overview of the Dialogue system and Game Creator features, covering a wide range of components, scripting instructions, animations, interactions, and user interface elements.
+
+## Core Modules and Components
+
+- **Characters**: Components include animation, gestures, states, inverse kinematics (IK), ragdoll physics, skeleton markers, and interaction handlers.
+- **Animation**: Controls for animator parameters such as float, integer, boolean, trigger, blend shapes, and animation clips.
+- **Cameras**: Camera controllers, shots, smooth transitions, shakes, and properties like field of view and projection.
+- **Audio**: Audio mixer parameters, volume controls for ambient, music, sound effects, speech, and UI sounds, including fade and play/stop functions.
+- **Input**: Input management including enabling/disabling input actions and maps, touchstick display, and input event handling.
+- **Physics**: 2D and 3D physics operations such as adding forces, changing mass and velocity, raycasting, overlap checks, and gravity settings.
+- **Visuals**: Prop attachment, model changes, skin mesh management, and debug utilities.
+- **Game Objects**: Layer, name, tag changes, instantiation, destruction, and active state toggling.
+- **UI**: Canvas group controls, dropdowns, font size, graphic color, input fields, sliders, toggles, and focus management.
+- **Variables**: Management of IDs, lists, iterators, randomization, sorting, and filtering.
+- **Math and Geometry**: Arithmetic operations, trigonometric functions, vector and point transformations, and geometry calculations.
+- **Storage**: Game save/load, deletion, and reset functionalities.
+- **Scenes**: Scene loading and unloading.
+- **Debugging**: Console commands, logs, frame stepping, and gizmo toggling.
+
+## Scripting and Logic
+
+- **Visual Scripting**: Actions, instructions, conditions, triggers, and events for various systems including audio, cameras, characters, combat, navigation, ragdoll, input, interaction, lifecycle, physics, storage, UI, variables, and custom events.
+- **Conditions**: Checks for audio states, camera shots, character states, combat statuses, interaction capabilities, navigation states, physics conditions, platform checks, scene states, storage presence, text comparisons, transform relationships, and variable states.
+- **Events**: Event handlers for audio changes, camera transitions, character state changes, combat events, navigation actions, ragdoll states, input events, interaction focus, lifecycle events, physics collisions, storage operations, UI interactions, and variable changes.
+
+## Specialized Systems
+
+- **Inventory**: Setup and management of items, bags, equipment, loot tables, currencies, merchants, tinkering, and cooldowns.
+- **Dialogue**: Setup of dialogues, nodes, dynamic values, animation timelines, tags, actors, expressions, skins, and UI elements.
+- **Stats**: Classes, attributes, traits, formulas, tables, stat modifiers, status effects, and related UI components.
+- **Quests**: Quest setup, tasks, tracking, points of interest, journal, and visual scripting conditions and events.
+- **Behavior**: State machines, behavior trees, GOAP (Goal-Oriented Action Planning), utility AI, and related visual scripting nodes.
+- **Perception**: Awareness systems including sensors for sight, hearing, smell, feel, luminance, camouflage, obstruction, and evidence handling.
+- **Shooter**: Weapon setup, fire modes, projectiles, sights, biomechanics, ammo, reloads, wind effects, and UI usage.
+
+This documentation serves as a comprehensive reference for developers using the Dialogue system and Game Creator toolkit, providing detailed instructions and API references for creating complex interactive game systems.
+---
+
+## [10] Quests - Documentation
+# Quests - Documentation Overview
+
+This documentation provides an extensive reference for the **Game Creator** asset, focusing on the **Quests** system and its integration with other modules such as Inventory, Dialogue, Stats, Behavior, Perception, Shooter, Melee, Traversal, and Extensions.
+
+---
+
+## Navigation and Structure
+
+The documentation is organized into multiple categories and subcategories, each detailing components, scripting instructions, events, conditions, and user interface elements. Key sections include:
+
+- **Game Creator Core Modules:**
+  - Inventory
+  - Dialogue
+  - Stats
+  - Quests
+  - Behavior
+  - Perception
+  - Shooter
+  - Melee
+  - Traversal
+  - Extensions
+
+- **Getting Started:**
+  - Installation
+  - First Steps
+  - Toolbar Examples
+
+- **Characters:**
+  - Components
+  - Animation (Animator, Gestures, States, IK)
+  - Interaction (Busy Handles)
+  - Scripting (Character Custom IK)
+
+- **Cameras:**
+  - Camera Controller
+  - Camera Shots
+  - Visual Scripting Actions related to Cameras
+
+- **Audio:**
+  - Audio Mixer Parameters
+  - Audio Source Controls (Pitch, Volume)
+  - Ambient, Music, Sound Effects, Speech, UI volume controls
+  - Play/Stop commands for various audio types
+
+- **Visual Scripting:**
+  - Actions (Animation, Application, Cursor, Audio, Cameras, Characters, Interaction, Navigation, Player, Ragdoll, Visuals, Debug, Game Objects, Components, Pooling, Input, Lights, Math, Boolean, Geometry, Shading, Text, Physics 2D/3D, Renderer, Scenes, Storage, Testing, Time, Transforms, UI, Variables)
+  - Conditions (Audio, Cameras, Characters, Combat, Interaction, Navigation, Properties, Visuals, Game Objects, Input, Math, Boolean, Geometry, Physics, Platforms, Scenes, Storage, Text, Transforms, Variables, Visual Scripting)
+  - Events (Audio, Cameras, Characters, Combat, Navigation, Ragdoll, Input, Interactive, Lifecycle, Logic, Physics, Storage, UI, Variables, Custom Events)
+  - Instructions (Run Actions, Run Conditions, Restart Instructions, Stop Actions, Stop Conditions)
+
+- **Inventory System:**
+  - Setup, Items, Properties, Sockets, Equipping, Crafting, Bags, Equipment, Loot Tables, Currencies, Merchants, Tinkering
+  - Visual Scripting Conditions, Events, Instructions, UI related to Inventory
+
+- **Dialogue System:**
+  - Setup, Dialogues, Nodes, Dynamic Values, Animation Timeline, Tags, Actors, Expressions, Skins, UI
+  - Visual Scripting Conditions, Events, Instructions, UI related to Dialogue
+
+- **Stats System:**
+  - Setup, Classes, Stats, Attributes, Traits, Formulas, Tables, Stat Modifiers, Status Effects
+  - Visual Scripting Conditions, Events, Instructions, UI related to Stats
+
+- **Quests System:**
+  - Setup, Quests, Tasks, Tracking, Points of Interest, Journal
+  - Visual Scripting Conditions, Events, Instructions, UI related to Quests
+
+- **Behavior System:**
+  - Setup, State Machines, Behavior Trees, GOAP, Utility AI
+  - Visual Scripting Conditions, Events, Instructions related to Behavior
+
+- **Perception System:**
+  - Setup, Awareness, Sensors (Sight, Hearing, Smell, Feel, Luminance, Camouflage, Obstruction, Din, Evidence)
+  - Visual Scripting Conditions, Events, Instructions related to Perception
+
+- **Shooter System:**
+  - Setup, Weapons, Fire Modes, Projectiles, Sights
+
+---
+
+## Key Features and Functionalities
+
+### Visual Scripting
+
+The documentation extensively covers **Visual Scripting** capabilities, including:
+
+- **Actions:** Commands to manipulate animations, audio, cameras, characters, physics, UI, and more.
+- **Conditions:** Logical checks for game states, character status, input, physics, and environment.
+- **Events:** Hooks for reacting to gameplay occurrences such as collisions, input, lifecycle changes, and custom triggers.
+- **Instructions:** Control flow commands to run or stop actions and conditions.
+
+### Inventory Management
+
+Detailed instructions on managing inventory items, crafting, equipment, merchants, and UI interactions are provided. This includes:
+
+- Adding/removing items
+- Managing cooldowns
+- Handling currencies and wealth
+- Equipping and unequipping gear
+- Crafting and dismantling items
+- Merchant buying and selling logic
+
+### Dialogue System
+
+The dialogue system supports:
+
+- Dialogue setup and node management
+- Dynamic values and animation timelines
+- Actor expressions and skins
+- Dialogue UI controls and events
+
+### Stats and Attributes
+
+The stats system allows:
+
+- Defining classes, attributes, and traits
+- Applying formulas and modifiers
+- Managing status effects
+- UI integration for displaying stats and attributes
+
+### Quests
+
+Quest management includes:
+
+- Quest and task setup
+- Tracking and journal management
+- Visual scripting conditions and events for quest states
+- UI elements for quest display and interaction
+
+### Behavior and AI
+
+Behavior systems support:
+
+- State machines and behavior trees
+- GOAP (Goal-Oriented Action Planning)
+- Utility AI nodes
+- Visual scripting integration for AI logic
+
+### Perception
+
+Perception modules handle:
+
+- Awareness levels and stages
+- Sensor types (sight, hearing, smell, feel)
+- Evidence tracking and tampering
+- Visual scripting for perception events and conditions
+
+---
+
+## Summary
+
+This documentation serves as a comprehensive guide for developers using the **Game Creator** asset, detailing every aspect from basic setup to advanced scripting and AI behavior. It is structured to facilitate easy navigation through the vast functionalities, ensuring developers can implement complex game mechanics such as quests, inventory, dialogue, stats, and AI perception with clarity and precision.
+---
+
+## [11] Addressables Documentation
+# Addressables Documentation and Game Creator Overview
+
+This document provides an extensive overview of the Addressables system and the Game Creator framework, detailing various components, scripting actions, events, conditions, and user interface elements available for game development.
+
+---
+
+## Core Categories and Features
+
+### Characters
+- Components: Animation, Animator, Gestures, States, Inverse Kinematics (Feet Align, Look at Target), Footstep Sounds, Ragdoll, Skeleton Markers
+- Interaction: Busy Handles, Scripting, Custom IK
+
+### Cameras
+- Controllers: Camera Controller, Camera Shots
+- Visual Scripting Actions: Change to Shot, Revert to Previous Shot, Set Main Shot Properties
+- Properties: Change Culling Mask, Field of View, Orthographic Size, Projection, Smooth Time
+- Effects: Shakes (Burst, Sustain), Stop Camera Shake
+
+### Animation
+- Actions: Change Animator Float, Integer, Layer, Blend Shape, Play Animation Clip, Set Animation, Set Animator Boolean, Set Animator Trigger
+- States: Change Duration, Enter State, Play Gesture, Stop Gestures, Stop State
+
+### Audio
+- Controls: Audio Mixer Parameter, Audio Source Pitch and Volume
+- Volume Changes: Ambient, Master, Music, Sound Effects, Speech, UI
+- Actions: Play, Stop, Fade (Ambient, Music)
+
+### Application
+- Actions: Open Web Page, Quit Application
+
+### Cursor
+- Controls: Cursor Texture, Visibility, Lock Cursor
+
+### Characters (continued)
+- Movement: Dash, Jump, Move Direction, Move To, Teleport
+- Player: Change Player Input Properties, Set Player Input
+- Properties: Can Collide, Can Jump, Angular Speed, Gravity, Height, Jump Force, Mass, Movement Speed, Radius, Terminal Velocity, Time Mode, Is Controllable
+- States: Kill Character, Revive Character, Ragdoll (Start, Recover)
+- Visuals: Attach Prop, Change Model, Drop Prop, Put on Skin Mesh, Remove Prop, Take off Skin Mesh
+
+### Debug
+- Tools: Beep, Clear Console, Comment, Frame Step, Log Number/Text, Pause Editor, Toggle Console, Console Commands, Toggle Gizmos
+
+### Game Objects
+- Actions: Change Layer, Name, Tag, Destroy, Instantiate, Set Active, Toggle Active
+
+### Components
+- Actions: Add Component, Disable/Enable Collider, Disable/Enable Renderer, Remove Component
+
+### Pooling
+- Actions: Pool Destroy, Pool Prewarm
+
+### Input
+- Controls: Disable Input Action/Map, Display Touchstick (Left/Right), Enable Input Action/Map
+
+### Lights
+- Controls: Light Color, Light Intensity
+
+### Math
+- Arithmetic: Absolute Number, Add, Clamp, Cosine, Divide, Increment, Modulus, Multiply, Set Number, Sign, Sine, Subtract, Tangent
+- Boolean: AND, NAND, NOR, OR, Set, Toggle
+- Geometry: Add Directions/Points, Clamp, Cross Product, Distance, Dot Product, Normalize, Project on Plane, Reflect on Plane, Remap Coordinates, Scale Product, Set Direction/Point/Vector X/Y/Z, Subtract Directions/Points, Transform to Local/World Direction/Point, Uniform Scale
+
+### Shading
+- Actions: Lerp Color, Lightness, Saturation, Set Color
+
+### Text
+- Actions: Join, Replace, Set Text, Substring
+
+### Physics
+- 2D: Add Explosion Force, Add Force, Change Mass, Change Velocity, Gravity Scale, Is Kinematic, Trace Line, Overlap Box, Overlap Circle
+- 3D: Add Explosion Force, Add Force, Change Mass, Change Velocity, Is Kinematic, Overlap Box, Overlap Sphere, Trace Line, Use Gravity
+
+### Renderer
+- Actions: Change Material Color, Float, Texture, Change Material, Change Sprite
+
+### Scenes
+- Actions: Load Scene, Unload Scene
+
+### Storage
+- Actions: Delete Game, Load Game, Load Latest Game, Reset Game, Save Game
+
+### Testing
+- Tools: Tester
+
+### Time
+- Controls: Time Scale, Wait Frames, Wait Seconds
+
+### Transforms
+- Actions: Change Position, Rotation, Scale, Clear Parent, Look At, Set Parent
+
+### UI
+- Controls: Canvas Group Alpha, Block Raycasts, Interactable
+- Actions: Change Dropdown, Font Size, Graphic Color, Height, Image, Input Field, Slider, Text, Toggle, Width, Focus On Submit, Unfocus
+
+### Variables
+- Actions: Change ID, Clear List, Collect Characters/Markers, Filter List, Iterator Next/Previous, Random Loop List, Move List, Remove from List, Reverse List, Shuffle List, Sort List Alphabetically/By Distance, Swap List
+
+### Visual Scripting
+- Actions: Activate Hotspots, Broadcast Message, Check Conditions, Emit Signal, Invoke Method, Restart Instructions, Run Actions/Conditions/Triggers, Stop Actions/Conditions/Triggers
+
+---
+
+## Events and Conditions
+
+### Audio Events
+- On Change Ambient/Master/Music/Sound Effects/Speech/UI Volume
+
+### Camera Events
+- On Camera Change, On Change from/to Shot
+
+### Character Events
+- On Become NPC/Player, On Change Model, On Die, On Revive
+
+### Combat Events
+- On Defense Change, On Dodge, On Invincibility Change, On Poise Break, On Poise Change, On Target Change
+
+### Navigation Events
+- On Dash, On Jump, On Land, On Step
+
+### Ragdoll Events
+- On Recover Ragdoll, On Start Ragdoll
+
+### Input Events
+- On Cursor Click, On Input Button, On Input Flick, On Touch
+
+### Interactive Events
+- On Blur, On Focus, On Interact
+
+### Lifecycle Events
+- On App Focus, On App Pause, On App Quit, On Become Invisible/Visible, On Disable/Enable, On Fixed Update, On Interval, On Invoke, On Late Update, On Start, On Update
+
+### Logic Events
+- On Hotspot Activate/Deactivate, On Receive Signal
+
+### Physics Events
+- On Collide, On Collide Exit, On Trigger Enter/Exit/Stay (with Tag)
+
+### Storage Events
+- On Delete, On Load, On Save
+
+### UI Events
+- On Deselect, On Hover Enter/Exit, On Select
+
+### Variables Events
+- On Global/Local List/Name Variable Change
+
+---
+
+## Conditions Examples
+
+- Audio: Is Ambient/Music/Sound Effect/Speech/UI Playing
+- Cameras: Is Shot Active
+- Characters: Animation Has State in Layer, Is Busy, Is Humanoid, Are Arms/Legs Available
+- Combat: Is Invincible
+- Interaction: Can Interact
+- Navigation: Is Airborne, Is Dashing, Is Grounded, Is Idle, Is Moving, Raycast Floor
+- Properties: Compare Mass, Foot Phase, Gravity, Height, Radius, Speed, Is Controllable, Is Dead, Is Player, Compare Jump Force, Terminal Velocity
+- Visuals: Has Prop Attached
+- Game Objects: Compare Game Objects, Layer, Tag, Does Component Exist, Is Component Enabled, Is Game Object Active
+- Input: Is Gamepad Button Held/Pressed/Released, Is Input Held/Pressed/Released, Is Key Held/Pressed/Released, Is Mouse Held/Pressed/Released
+- Math: Compare Decimal, Integer
+- Boolean: Always False/True, Compare Bool
+- Geometry: Compare Direction, Distance (Flat, Vertical), Point
+- Physics: Check Box 2D/3D, Check Capsule, Check Character 3D Fits, Check Circle, Check Sphere, Is Kinematic, Is Sleeping, Raycast 2D/3D
+- Platforms: Check Platform, Is Batch mode, Is Console, Is Editor, Is Mobile
+- Scenes: Is Scene Loaded
+- Storage: Has Save at Slot, Has Save Text
+- Text: Contains Text, Equals
+- Transforms: Child Count, Is Child Of, Is Sibling Of
+- Variables: List is Empty
+- Visual Scripting: Conditions as AND/OR, Custom Conditions
+
+---
+
+## Additional Modules and Features
+
+- Hotspots: Spots
+- Audio: Play Sound
+- Characters: Look At
+- Game Objects: Activate Object, Instantiate Prefab
+- Materials: Change Material
+- UI: Change Text, Cursor, Show Floating Text
+- Variables: Global/Local Name/List
+- Advanced: Audio Data Structures (Unique ID, Singleton, Dictionary, Hash Set, Linked List, Matrix 2D, Tree, Ring Buffer), State Machine, Spatial Hash
+- API: Properties, Save & Load, Custom Data, Custom Location, Custom Encryption, Remember Tween, Custom Installs
+- Releases: Inventory, Setup, Items, Properties, Sockets, Equipping, Crafting, Bags, Equipment, Loot Tables, Currencies, Merchants, Tinkering
+- Visual Scripting: Conditions, Inventory (Can Add, Has Item, Is Overloaded, Is Type of Item, Is Usable), Bags (Enough Space), Cooldowns (Is Item Cooldown), Equipment (Can Equip, Is Equipped), Merchant (Can Buy/Sell), Properties (Item has Property), Tinker (Can Craft/Dismantle), UI (Is Bag UI Open, Is Merchant UI Open)
+- Wealth: Compare Wealth
+- Events: Inventory (On Add, On Drop Item), Currency (On Change Currency), Equipment (On Equip/Unequip), Merchant (On Buy/Sell), Sockets (On Socket Attach/Detach), Tinker (On Craft/Dismantle), UI (On Close/Open Bag/Merchant/Tinker UI)
+- Instructions: Inventory (Add/Drop/Increment/Move/Remove Items), Cooldowns (Add/Clear/Reset Item Cooldown), Currency (Change Currency), Equipment (Equip/Unequip Item), Loot (Instantiate Item, Loot Table), Sockets (Attach/Detach Runtime Item), UI (Close/Open Bag/Merchant/Tinker UI, Deselect Item, Set Bag UI, Set Drop/Split/Transfer Amount), Variables (Set Item/Runtime Item)
+- User Interface: Bag UI, Merchant UI, Tinker UI
+- Dialogue: Setup, Nodes, Dynamic Values, Animation Timeline, Tags, Actors, Expressions, Skins, UI, Visual Scripting (Conditions, Dialogue Played, Tag Visited)
+- Stats: Setup, Classes, Attributes, Traits, Formulas, Tables, Stat Modifiers, Status Effects, UI, Visual Scripting (Conditions, Events, Instructions)
+- Quests: Setup, Tasks, Tracking, Points of Interest, Journal, Visual Scripting (Conditions, Events, Instructions)
+- Behavior: Setup, State Machines, Nodes, Logic, Behavior Trees, GOAP, Utility AI, Visual Scripting (Conditions, Events, Instructions)
+- Perception: Setup, Awareness, Sensors (Sight, Hearing, Smell, Feel, Luminance, Camouflage, Obstruction, Din), Evidence, Visual Scripting (Conditions, Events, Instructions)
+- Shooter: Setup, Weapons, Fire Modes, Projectiles, Sights, Biomechanics, Ammo, Reloads, Wind, User Interface, Usage, Visual Scripting (Conditions)
+
+---
+
+This comprehensive documentation serves as a detailed reference for developers utilizing the Addressables system and Game Creator framework to build complex game mechanics, animations, interactions, and user interfaces.
